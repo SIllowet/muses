@@ -179,6 +179,7 @@ export function PlayerBar({ onToggleLyrics, onToggleQueue, isQueueOpen, onConnec
       </AnimatePresence>
 
       <div
+        data-chrome
         className="group/playerbar flex shrink-0 flex-col gap-1 bg-background px-4 pb-3 pt-2"
         onClick={handlePlayerBarClick}
       >

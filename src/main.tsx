@@ -7,6 +7,7 @@ import { logInternalError, logInternalInfo } from "./internal/logging";
 import { applyPaperPcMode, hydratePaperPcMode } from "./ui/settings/paperPcMode";
 import { applyTheme, hydrateTheme, watchSystemTheme } from "./ui/settings/theme";
 import { applyPalette, hydratePalette } from "./ui/settings/palette";
+import { applyCustomTheme, hydrateCustomTheme } from "./ui/settings/customTheme";
 import {
   applyNativeWindowControls,
   hydrateWindowControlSettings,
@@ -52,6 +53,7 @@ void detectTilingWindowManager();
 // Before React mounts: a late theme apply shows a flash of the wrong palette.
 applyTheme();
 applyPalette();
+applyCustomTheme();
 watchSystemTheme();
 applyPaperPcMode();
 applyRenderEffects();
@@ -67,6 +69,7 @@ void Promise.all([
   hydrateRenderEffects(),
   hydrateTheme(),
   hydratePalette(),
+  hydrateCustomTheme(),
   hydrateWindowControlSettings(),
   hydrateMediaSessionSettings(),
   hydrateMiniPlayerSettings(),

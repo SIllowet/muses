@@ -16,6 +16,7 @@
 @import "tailwindcss";
 @source not "../../../docs";
 @import "./palettes.css";
+@import "./customTheme.css";
 
 /*
  * Design tokens consumed by the vendored beUI components.
@@ -50,7 +51,14 @@
   --color-border: oklch(1 0 0 / 10%);
   --color-input: oklch(1 0 0 / 15%);
   --color-ring: #ff0033;
- 
+
+  /*
+   * The page panel: the inset sheet the content scrolls on, one step lighter than the window
+   * chrome. Derived from the two tokens it sits between, so every palette and both themes get
+   * a matching panel for free — and sticky headers can paint the same colour instead of
+   * guessing at it.
+   */
+  --color-panel: color-mix(in oklab, var(--color-card) 40%, var(--color-background));
 }
 
 /*

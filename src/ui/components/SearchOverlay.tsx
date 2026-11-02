@@ -355,7 +355,7 @@ export function SearchOverlay({
         {preview && (
           <button
             type="button"
-            className={cn("flex w-full items-center gap-2.5 rounded-none p-2.5  text-left transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring", selectedIndex === 1 && "bg-muted text-foreground")}
+            className={cn("flex w-full items-center gap-2.5 rounded-lg p-2.5 text-left transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring", selectedIndex === 1 && "bg-muted text-foreground")}
             onMouseEnter={() => setSelectedIndex(1)}
             onContextMenu={preview.type === "track"
               ? (event) => openTrackMenu(event, preview.value)
@@ -402,7 +402,7 @@ export function SearchOverlay({
                 <button
                   key={suggestion}
                   type="button"
-                  className={`${"flex w-full items-center gap-2.5 rounded-none px-2.5 py-2 text-left text-sm text-foreground transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"} ${
+                  className={`${"flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-foreground transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"} ${
                     selectedIndex === itemIndex ? "bg-muted/50 text-foreground" : ""
                   }`}
                   onMouseEnter={() => setSelectedIndex(itemIndex)}
@@ -433,7 +433,7 @@ export function SearchOverlay({
             key={recentSearch}
             onMouseEnter={() => setSelectedIndex(itemIndex)}
             className={cn(
-              "group flex items-center rounded-none transition-all",
+              "group flex items-center rounded-lg transition-all",
               active
                 ? "bg-muted text-accent-foreground"
                 : "hover:bg-muted"

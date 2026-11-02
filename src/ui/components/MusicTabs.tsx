@@ -239,7 +239,7 @@ export function MusicTabs({
         <Button
       variant='ghost'
           size='icon'
-          className="flex size-7 shrink-0 items-center justify-center rounded-none  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex size-7 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           onClick={onCreateTab}
           aria-label="Add new tab"
           data-onboarding="new-tab"

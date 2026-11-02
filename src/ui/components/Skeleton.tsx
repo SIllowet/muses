@@ -95,7 +95,7 @@ export function TrackListSkeleton({
 export function AlbumCardSkeleton({ delayMs = 0 }: { delayMs?: number }) {
   return (
     <div className="flex w-full flex-col gap-2 p-2">
-      <SkeletonBlock className="aspect-square w-full rounded-none" delayMs={delayMs} />
+      <SkeletonBlock className="aspect-square w-full rounded-xl" delayMs={delayMs} />
       <SkeletonBlock className="h-3.5 w-[78%]" delayMs={delayMs} />
       <SkeletonBlock className="h-3 w-[48%]" delayMs={delayMs} />
     </div>

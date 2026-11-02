@@ -1,0 +1,85 @@
+/*
+ * The user's own look, on top of the palette. Every rule is gated by a data attribute that
+ * src/ui/settings/customTheme.ts sets only while that option is in use, so with nothing
+ * chosen this file does nothing and the palette stays in charge.
+ *
+ * Imported after palettes.css: both sets of selectors carry the same specificity, so source
+ * order is what lets a chosen accent beat the palette's.
+ */
+
+/* --- Accent ---------------------------------------------------------------------------- */
+html[data-custom-accent]:not([data-theme="light"]) {
+  --color-primary: var(--custom-accent);
+  --color-primary-foreground: var(--custom-accent-fg);
+  --color-ring: var(--custom-accent);
+}
+
+html[data-custom-accent][data-theme="light"] {
+  --color-primary: var(--custom-accent-light);
+  --color-primary-foreground: var(--custom-accent-light-fg);
+  --color-ring: var(--custom-accent-light);
+}
+
+/* --- Surface colour -------------------------------------------------------------------- */
+html[data-custom-surface]:not([data-theme="light"]) {
+  --color-background: var(--cs-d-bg);
+  --color-card: var(--cs-d-card);
+  --color-popover: var(--cs-d-popover);
+  --color-muted: var(--cs-d-muted);
+  --color-secondary: var(--cs-d-muted);
+}
+
+html[data-custom-surface][data-theme="light"] {
+  --color-background: var(--cs-l-bg);
+  --color-card: var(--cs-l-card);
+  --color-popover: var(--cs-l-card);
+  --color-muted: var(--cs-l-muted);
+  --color-secondary: var(--cs-l-muted);
+}
+
+/* --- Background image or GIF ----------------------------------------------------------- */
+/*
+ * Potato PC mode asks for opaque surfaces and no animation; a GIF behind everything is the
+ * opposite, so the whole block stands down under it instead of fighting it.
+ *
+ * The image lives on #root's ::before rather than on <body>: #root is the box that is rounded
+ * to the window radius, so clipping it there keeps the corners cut out of the transparent
+ * window. It is drawn oversize by twice the blur radius, because a blurred layer fades out at
+ * its own edge and that fringe has to land outside the clip.
+ */
+html[data-custom-bg]:not([data-paper-pc]) #root {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--window-radius);
+}
+
+html[data-custom-bg]:not([data-paper-pc]) #root::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--custom-bg-blur, 0px) * -2);
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      color-mix(in oklab, var(--color-background) calc(var(--custom-bg-dim, 55) * 1%), transparent),
+      color-mix(in oklab, var(--color-background) calc(var(--custom-bg-dim, 55) * 1%), transparent)
+    ),
+    var(--custom-bg-image);
+  background-size: cover;
+  background-position: center;
+  filter: blur(var(--custom-bg-blur, 0px));
+}
+
+/* Window chrome lets the image through; the content panel keeps a readable sheet over it. */
+html[data-custom-bg]:not([data-paper-pc]) [data-chrome] {
+  background-color: transparent;
+}
+
+html[data-custom-bg]:not([data-paper-pc]) {
+  --color-panel: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--color-card) 40%, var(--color-background)) calc(var(--custom-panel-opacity, 78) * 1%),
+    transparent
+  );
+}

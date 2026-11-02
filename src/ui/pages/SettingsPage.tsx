@@ -1,4 +1,5 @@
 import { PalettePicker } from "../components/PalettePicker";
+import { CustomizePanel } from "../components/CustomizePanel";
 import {
   type KeyboardEvent,
   type ReactNode,
@@ -2333,6 +2334,7 @@ export function SettingsPage({
               })}
             </div>
             <PalettePicker />
+            <CustomizePanel />
           </section>
 
           <section className={SETTINGS_CARD} aria-labelledby="toolbar-settings-title">

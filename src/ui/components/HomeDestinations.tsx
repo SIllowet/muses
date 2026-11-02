@@ -85,7 +85,7 @@ export function HomeDestinations({
 
   return (
     <section className="flex flex-col gap-3" aria-label="Go to">
-      <div className="grid gap-2.5 [grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))]">
+      <div className="grid gap-2.5 [grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))]">
         {cards.map((card) => (
           <motion.button
             key={card.key}
@@ -95,31 +95,24 @@ export function HomeDestinations({
             whileTap={{ scale: 0.98 }}
             transition={{ type: "spring", stiffness: 520, damping: 34 }}
             className={cn(
-              // `pl-12` is the stamp's gutter: it ends at 36px, so the text clears it by 12px.
-              "group/dest relative flex items-center overflow-hidden rounded-xl bg-card/80 p-3 pl-12 text-left border border-border",
+              "group/dest relative flex items-center gap-3 rounded-2xl bg-card/70 p-3 text-left",
               "transition-colors hover:bg-card",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             )}
           >
             {/*
-              Stamped rather than sat in a chip, and cropped only on the left — an icon clipped
-              on three sides reads as an accident rather than a decision.
+              A tinted chip carries the glyph, so every destination has the same footprint and
+              the accent shows up in exactly one place per tile.
             */}
-            <card.icon
-              size={38}
-              /*
-               * Optical compensation. 1.5 is tuned for a 20px glyph; at 48px the same value is
-               * proportionally a third as heavy and the icon reads as wire. Scaling the stroke
-               * with the size is what keeps the weight looking constant.
-               */
-              strokeWidth={1.85}
-              className="pointer-events-none absolute -left-3 top-1/2 -translate-y-1/2 text-gray-300 transition-colors group-hover/dest:text-red-400"
+            <span
+              className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/12 text-primary transition-colors group-hover/dest:bg-primary group-hover/dest:text-primary-foreground"
               aria-hidden="true"
-            />
+            >
+              <card.icon size={20} strokeWidth={1.75} />
+            </span>
 
-            {/* `relative` puts the text above the absolutely positioned stamp. */}
-            <span className="relative flex min-w-0 flex-col gap-0.5">
-              <span className="truncate text-sm font-semibold leading-none text-foreground">
+            <span className="flex min-w-0 flex-col gap-0.5">
+              <span className="truncate text-sm font-semibold leading-tight text-foreground">
                 {card.label}
               </span>
               {/*

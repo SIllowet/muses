@@ -54,11 +54,11 @@ export function SearchBar({
         type="button"
         onClick={onOpen}
         data-onboarding="search"
-        className="group flex h-9 min-w-0 flex-1 items-center gap-2.5 rounded-full bg-card px-3.5 text-left text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        className="group flex h-10 min-w-0 flex-1 items-center gap-2.5 rounded-full bg-background/60 px-4 text-left text-sm text-muted-foreground transition-colors hover:bg-background/90 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <SearchIcon size={17} className="shrink-0" />
         <span className="truncate">Search artists, songs, playlists, and albums</span>
-        <kbd className="ml-auto shrink-0 rounded bg-background/60 px-1.5 py-0.5 font-sans text-xs text-muted-foreground">
+        <kbd className="ml-auto shrink-0 rounded-md bg-card px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted-foreground">
           {primaryModifierLabel} Space
         </kbd>
       </button>

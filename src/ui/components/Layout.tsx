@@ -228,7 +228,7 @@ export function Layout({
   useEffect(() => () => clearScrollHideTimer(), [clearScrollHideTimer]);
 
   return (
-    <div className="relative flex min-h-0 flex-1 overflow-hidden bg-background ">
+    <div data-chrome className="relative flex min-h-0 flex-1 overflow-hidden bg-background ">
      
 
       <div className="relative flex min-h-0 min-w-0 flex-1">
@@ -242,7 +242,15 @@ export function Layout({
         )}
         {/* No backdrop-blur: `bg-background` is fully opaque, so a backdrop filter here costs a
             composited layer and a blur pass to render something nothing can see through. */}
-        <div className="relative flex min-h-0 min-w-0 flex-1 flex-col gap-3 px-4 pt-3 bg-background rounded-tl-lg">
+        <div className={cn(
+          /*
+           * The page is an inset panel, one step lighter than the chrome around it. Surfaces
+           * stay borderless — the panel is told apart from the rail, title bar and player bar
+           * by lightness alone — and the generous radius is what makes it read as a sheet laid
+           * on the window rather than the window itself.
+           */
+          "relative mx-0 mb-2 mr-3 flex min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-hidden rounded-2xl bg-panel px-4 pt-3",
+        )}>
           {/*
             Ambient wash for the page beneath. Rendered here rather than inside the page so
             it can start at the very top of the column — behind the search bar — instead of
@@ -254,7 +262,7 @@ export function Layout({
           {ambientArtwork ? (
             <span
               key={ambientArtwork}
-              className="pointer-events-none absolute inset-x-0 top-0 h-[22rem] overflow-hidden [mask-image:linear-gradient(to_bottom,background_25%,transparent)] rounded-tl-lg"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[22rem] overflow-hidden [mask-image:linear-gradient(to_bottom,background_25%,transparent)] rounded-t-2xl"
               aria-hidden="true"
               data-fx="ambient"
             >
@@ -412,7 +420,7 @@ export function Layout({
                     width: { duration: 0.22, ease: [0.16, 1, 0.3, 1] },
                     opacity: { duration: 0.16, ease: "easeOut" },
                   }}
-                  className="relative min-h-0 shrink-0 overflow-hidden bg-card"
+                  className="relative mb-2 mr-3 min-h-0 shrink-0 overflow-hidden rounded-2xl bg-card"
                 >
                   {/*
                     Pinned to the target width, not 100%: this box's *wrapper* is what's

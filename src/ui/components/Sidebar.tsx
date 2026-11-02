@@ -312,7 +312,7 @@ function CreatePlaylistButton({
              * whole job is to show your playlists. The dashed edge is the long-standing
              * convention for "add one of these" and reads that way at 36px with no label.
              */
-            "my-2 flex shrink-0 items-center justify-center gap-2 rounded-xl border border-dashed transition-colors",
+            "my-2 flex shrink-0 items-center justify-center gap-2 rounded-full transition-colors",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             /*
              * `w-auto` is load-bearing when expanded: size="icon" pins the button to `h-8 w-8`,
@@ -321,11 +321,11 @@ function CreatePlaylistButton({
              */
             collapsed ? "mx-auto size-9" : "mx-2 h-9 w-auto px-3 text-sm font-medium",
             open
-              ? "border-primary bg-primary/10 text-primary"
-              : "border-border text-muted-foreground hover:border-muted-foreground hover:text-foreground",
+              ? "bg-primary/15 text-primary"
+              : "bg-card/70 text-foreground hover:bg-card",
           )}
         >
-          <AddCircleIcon size={18} aria-hidden="true" />
+          <AddCircleIcon size={18} aria-hidden="true" className="text-primary" />
           {!collapsed && <span>New playlist</span>}
         </Button>
       }
@@ -1093,6 +1093,7 @@ export function Sidebar({
   return (
     <div
       ref={sidebarRef}
+      data-chrome
       className="relative flex min-h-0 shrink-0 flex-col bg-background transition-[width] duration-200 ease-out"
       style={{ width: `${effectiveWidth}px` }}
       onPointerEnter={(event) => {
@@ -1124,7 +1125,7 @@ export function Sidebar({
         */}
         <div
           className={cn(
-            "flex shrink-0 items-center gap-0.5 rounded-full bg-card/40 p-0.5 border border-border",
+            "flex shrink-0 items-center gap-0.5 rounded-full bg-card/40 p-0.5",
             shouldHideText ? "mx-auto flex-col" : "mx-2",
           )}
           role="group"
@@ -1159,7 +1160,7 @@ export function Sidebar({
                          mode and the darker one in light, so the active pill reads as raised
                          in both. Against `bg-background` it went *darker* than its own track
                          in dark mode, which reads as disabled rather than selected. */
-                      className="absolute inset-0 -z-10 rounded-full bg-primary/10 shadow-sm ring-1 ring-inset ring-border/60"
+                      className="absolute inset-0 -z-10 rounded-full bg-muted shadow-sm"
                     />
                   )}
                   <view.icon size={16} aria-hidden="true" />

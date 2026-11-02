@@ -59,6 +59,8 @@ objc2 = "0.6.4"
 objc2-foundation = { version = "0.3.2", features = ["NSData", "NSDictionary", "NSGeometry", "NSObject", "NSString", "NSValue", "objc2-core-foundation"] }
 
 [target.'cfg(target_os = "windows")'.dependencies]
+# Same version tauri's own webview layer already resolves, so this adds no second copy.
+webview2-com = "0.38"
 windows = { version = "0.61.3", features = [
   "Foundation",
   "Media",

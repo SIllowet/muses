@@ -163,7 +163,7 @@ export function MediaHeader({
         <TrackArtwork
           className={cn(
             "size-44 shrink-0 shadow-2xl ring-1 ring-white/10",
-            circularArtwork ? "rounded-full" : "rounded-none",
+            circularArtwork ? "rounded-full" : "rounded-2xl",
           )}
           artworkUrl={artworkUrl}
           iconSize={72}

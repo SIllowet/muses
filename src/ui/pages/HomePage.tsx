@@ -349,12 +349,20 @@ export function HomePage({
   return (
     <div className="flex flex-col gap-8">
       {libraryState.status === "signed-out" && (
-        <section className="flex items-center justify-between gap-4 rounded-xl bg-card/60 px-4 py-3 text-sm text-muted-foreground">
-          <div>
-            <h1>You&apos;re not signed in</h1>
-            <p>Sign in to access your history, playlists, and albums.</p>
+        <section className="flex items-center justify-between gap-4 rounded-2xl bg-card/70 px-5 py-4">
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <h1 className="text-lg font-semibold tracking-tight text-foreground">
+              Sign in to get your library
+            </h1>
+            <p className="text-sm text-muted-foreground">
+              Your playlists, albums and listening history sync from YouTube Music.
+            </p>
           </div>
-          <button type="button" onClick={() => void onSignIn()}>
+          <button
+            type="button"
+            onClick={() => void onSignIn()}
+            className="shrink-0 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
             Sign in
           </button>
         </section>
@@ -368,7 +376,7 @@ export function HomePage({
 
       {compactRecent.length === 0 && isWaitingForLibrary && (
         <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-semibold text-foreground">Recently played</h2>
+          <h2 className="text-lg font-semibold tracking-tight text-foreground">Recently played</h2>
           <div
             className="grid gap-1.5 [grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))]"
             role="status"
@@ -383,18 +391,18 @@ export function HomePage({
 
       {compactRecent.length > 0 && (
         <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-semibold text-foreground">Recently played</h2>
+          <h2 className="text-lg font-semibold tracking-tight text-foreground">Recently played</h2>
           <div className="grid gap-1.5 [grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))]">
             {compactRecent.map((track) => (
               <button
                 key={track.id}
                 type="button"
-                className="group/row flex w-full items-center gap-3   px-2 py-1.5 text-left transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                className="group/row flex w-full items-center gap-3 rounded-xl px-2 py-1.5 text-left transition-colors hover:bg-card/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                 onContextMenu={(event) => openTrackMenu(event, track)}
                 onClick={() => playTrack(track, recentPlays)}
               >
                 <TrackArtwork
-                  className="size-11 shrink-0   object-cover"
+                  className="size-11 shrink-0 rounded-lg object-cover"
                   size={44}
                   artworkUrl={track.artworkUrl}
                   iconSize={24}
@@ -403,7 +411,7 @@ export function HomePage({
                   <strong>{track.title}</strong>
                   <ArtistLinks artists={track.artists} fallback={track.artist} />
                 </span>
-                <PlayActiveIcon size={18} />
+                <PlayActiveIcon size={18} className="text-primary opacity-0 transition-opacity group-hover/row:opacity-100 group-focus-visible/row:opacity-100" />
               </button>
             ))}
           </div>
@@ -412,14 +420,14 @@ export function HomePage({
 
       {moreSuggestions.length === 0 && isLoadingSuggestions && (
         <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-semibold text-foreground">More recommendations</h2>
+          <h2 className="text-lg font-semibold tracking-tight text-foreground">More recommendations</h2>
           <AlbumGridSkeleton count={MORE_SUGGESTIONS_COUNT} label="Loading more recommendations" />
         </section>
       )}
 
       {moreSuggestions.length > 0 && (
         <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-semibold text-foreground">More recommendations</h2>
+          <h2 className="text-lg font-semibold tracking-tight text-foreground">More recommendations</h2>
           <div className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr))]">
             {moreSuggestions.map((track) => (
               <AlbumCard
@@ -437,14 +445,14 @@ export function HomePage({
 
       {largeRecent.length === 0 && isWaitingForLibrary && (
         <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-semibold text-foreground">Listen again</h2>
+          <h2 className="text-lg font-semibold tracking-tight text-foreground">Listen again</h2>
           <AlbumGridSkeleton count={RECENT_LARGE_COUNT} label="Loading listen again" />
         </section>
       )}
 
       {largeRecent.length > 0 && (
         <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-semibold text-foreground">Listen again</h2>
+          <h2 className="text-lg font-semibold tracking-tight text-foreground">Listen again</h2>
           <div className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr))]">
             {largeRecent.map((track) => (
               <AlbumCard
@@ -461,10 +469,14 @@ export function HomePage({
       )}
 
       {!isLoadingSuggestions && suggestions.length === 0 && (
-        <div className="px-2 py-10 text-center text-sm text-muted-foreground">
+        <div className="flex flex-col items-center gap-3 rounded-2xl bg-background/40 px-6 py-10 text-center text-sm text-muted-foreground">
           <p>Recommendations could not be loaded.</p>
           {libraryState.status === "signed-out" && (
-            <button onClick={() => void onSignIn()}>
+            <button
+              type="button"
+              onClick={() => void onSignIn()}
+              className="rounded-full bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
               Sign in with YouTube Music
             </button>
           )}

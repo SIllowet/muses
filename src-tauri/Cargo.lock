@@ -6919,6 +6919,7 @@ dependencies = [
  "tauri-plugin-updater",
  "tokio",
  "url",
+ "webview2-com",
  "windows 0.61.3",
 ]
 

@@ -46,6 +46,7 @@ mod windows_media;
 mod linux_media;
 
 mod audio;
+mod memory_trim;
 mod process_memory;
 mod discord_rpc;
 mod equalizer;
@@ -1607,6 +1608,7 @@ fn minimize_to_tray_enabled(app: &tauri::AppHandle) -> bool {
 }
 
 fn show_main_window(app: &tauri::AppHandle) {
+    memory_trim::set_background(app, false);
     if let Some(window) = app.get_webview_window("main") {
         let _ = window.show();
         let _ = window.unminimize();
@@ -1624,6 +1626,7 @@ fn close_or_hide_main_window(app: &tauri::AppHandle) {
         if let Some(window) = app.get_webview_window("main") {
             let _ = window.hide();
         }
+        memory_trim::set_background(app, true);
         eprintln!("[internal][tauri][info] main window hidden to tray");
         return;
     }
@@ -5354,7 +5357,16 @@ pub fn run() {
             }
             tauri::WindowEvent::Focused(true) => {
                 if window.label() == "main" {
+                    memory_trim::set_background(window.app_handle(), false);
                     let _ = window.app_handle().emit("window-focused", ());
+                }
+            }
+            // Minimizing arrives as a resize, and so does coming back from it; only the edge
+            // matters, which `set_background` filters.
+            tauri::WindowEvent::Resized(_) => {
+                if window.label() == "main" {
+                    let minimized = window.is_minimized().unwrap_or(false);
+                    memory_trim::set_background(window.app_handle(), minimized);
                 }
             }
             _ => {}

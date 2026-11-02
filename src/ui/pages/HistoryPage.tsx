@@ -147,7 +147,7 @@ export function HistoryPage({
             is one of these per day. At 85% opacity over the same colour the blur was
             resolving to something nobody could have seen.
           */}
-          <h2 className="sticky top-0 z-10 -mx-2 bg-background/85 px-2 py-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <h2 className="sticky top-0 z-10 -mx-2 bg-panel/90 px-2 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {day.label}
           </h2>
 
