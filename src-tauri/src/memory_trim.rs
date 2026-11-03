@@ -17,7 +17,14 @@
  */
 
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::{Duration, Instant};
 use tauri::{AppHandle, Manager};
+
+/// How long neither window may hold focus before the app counts as "put away". Long enough that
+/// glancing at another window or alt-tabbing back never costs a refill; short enough that a game
+/// or a document in front of it frees the memory while you are still using them.
+const IDLE_AFTER: Duration = Duration::from_secs(60);
+const POLL_EVERY: Duration = Duration::from_secs(10);
 
 static BACKGROUND: AtomicBool = AtomicBool::new(false);
 
@@ -28,6 +35,42 @@ pub fn set_background(app: &AppHandle, background: bool) {
     }
     eprintln!("[internal][tauri][info] memory mode background={background}");
     apply(app, background);
+}
+
+/// Watches for the window sitting behind other apps. Minimizing and hiding to the tray are
+/// handled instantly by their own events; this covers the case that has no event at all — the
+/// window is still on screen, just not in use.
+pub fn start_idle_watcher(app: AppHandle) {
+    std::thread::spawn(move || {
+        let mut unfocused_since: Option<Instant> = None;
+        loop {
+            std::thread::sleep(POLL_EVERY);
+
+            let main = app.get_webview_window("main");
+            let main_away = main.as_ref().is_none_or(|window| {
+                !window.is_visible().unwrap_or(true) || window.is_minimized().unwrap_or(false)
+            });
+            if main_away {
+                // Out of sight already. The mini player may be the focused window here, and it
+                // must not talk the app back into holding memory.
+                unfocused_since = None;
+                set_background(&app, true);
+                continue;
+            }
+
+            let in_use = ["main", "mini-player"].iter().any(|label| {
+                app.get_webview_window(label)
+                    .and_then(|window| window.is_focused().ok())
+                    .unwrap_or(false)
+            });
+            if in_use {
+                unfocused_since = None;
+                set_background(&app, false);
+            } else if unfocused_since.get_or_insert_with(Instant::now).elapsed() >= IDLE_AFTER {
+                set_background(&app, true);
+            }
+        }
+    });
 }
 
 #[cfg(target_os = "windows")]

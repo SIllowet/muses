@@ -5306,6 +5306,7 @@ pub fn run() {
             if let Err(error) = build_tray(app.handle()) {
                 std::eprintln!("[internal][tauri][warn] tray unavailable: {error}");
             }
+            memory_trim::start_idle_watcher(app.handle().clone());
             Ok(())
         })
         .on_window_event(move |window, event| match event {
