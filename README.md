@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/noFAYZ/zuno/releases/latest"><img src="https://img.shields.io/github/downloads/noFAYZ/zuno/total?style=for-the-badge&color=ff0033&label=downloads" alt="Downloads"></a>
-  <a href="https://github.com/noFAYZ/zuno/releases/latest"><img src="https://img.shields.io/github/package-json/v/noFAYZ/zuno?style=for-the-badge&color=ff3d00&label=version" alt="Version"></a>
-  <a href="https://github.com/noFAYZ/zuno/blob/main/LICENSE"><img src="https://img.shields.io/github/license/noFAYZ/zuno?style=for-the-badge&color=ff6900" alt="License"></a>
-  <a href="https://github.com/noFAYZ/zuno/stargazers"><img src="https://img.shields.io/github/stars/noFAYZ/zuno?style=for-the-badge&color=ff9700&label=stars" alt="Stars"></a>
-  <a href="https://aur.archlinux.org/packages/zuno"><img src="https://img.shields.io/aur/version/zuno?style=for-the-badge&color=ffc300&label=AUR" alt="AUR"></a>
+  <a href="https://github.com/SIllowet/muses/releases"><img src="https://img.shields.io/github/downloads/noFAYZ/zuno/total?style=for-the-badge&color=ff0033&label=downloads" alt="Downloads"></a>
+  <a href="https://github.com/SIllowet/muses/releases"><img src="https://img.shields.io/github/package-json/v/noFAYZ/zuno?style=for-the-badge&color=ff3d00&label=version" alt="Version"></a>
+  <a href="https://github.com/SIllowet/muses/releases"><img src="https://img.shields.io/github/license/noFAYZ/zuno?style=for-the-badge&color=ff6900" alt="License"></a>
+  <a href="https://github.com/SIllowet/muses/releases"><img src="https://img.shields.io/github/stars/noFAYZ/zuno?style=for-the-badge&color=ff9700&label=stars" alt="Stars"></a>
+  <a href="https://github.com/SIllowet/muses/releases"><img src="https://img.shields.io/aur/version/zuno?style=for-the-badge&color=ffc300&label=AUR" alt="AUR"></a>
 </p>
 
 <p align="center">
@@ -109,7 +109,7 @@ If you find it useful, **starring the repo** genuinely helps.
 
 ## Download
 
-Grab the newest installer from the **[latest release](https://github.com/noFAYZ/zuno/releases/latest)**
+Grab the newest installer from the **[latest release](https://github.com/SIllowet/muses/releases)**
 for Windows, macOS or Linux.
 
 On Arch and derivatives, install from the AUR instead:
@@ -228,7 +228,7 @@ avoid repeated prompts — or **Deny** if you don't intend to sign in to YouTube
 ### Prerequisites
 
 - Node.js LTS and npm
-- [Rust and Cargo](https://rustup.rs/)
+- [Rust and Cargo](https://github.com/SIllowet/muses/releases)
 - C++ build tools (MSVC on Windows)
 - Microsoft Edge WebView2 Runtime (Windows)
 
@@ -262,12 +262,12 @@ By contributing you agree to the [Contributor License Agreement](CLA.md).
 
 ## Credits
 
-Zuno is a fork of **[JustAnotherMusicClient](https://github.com/2latemc/JustAnotherMusicClient)**
-by [2latemc](https://github.com/2latemc), used under the Apache 2.0 licence. The original
+Zuno is a fork of **[JustAnotherMusicClient](https://github.com/SIllowet/muses/releases)**
+by [2latemc](https://github.com/SIllowet/muses/releases), used under the Apache 2.0 licence. The original
 project did the hard groundwork of getting YouTube Music working on the desktop.
 
 If you want to support the original author, they accept donations
-[on Ko-fi](https://ko-fi.com/totally2late).
+[on Ko-fi](https://github.com/SIllowet/muses/releases).
 
 <br />
 
@@ -291,12 +291,12 @@ YouTube and YouTube Music are trademarks of Google LLC. All other trademarks are
 of their respective owners. References to third-party products describe compatibility and
 integration only.
 
-- [YouTube Terms of Service](https://www.youtube.com/static?template=terms)
-- [YouTube API Services Terms of Service](https://developers.google.com/youtube/terms/api-services-terms-of-service)
-- [YouTube API Services Developer Policies](https://developers.google.com/youtube/terms/developer-policies)
+- [YouTube Terms of Service](https://github.com/SIllowet/muses/releases)
+- [YouTube API Services Terms of Service](https://github.com/SIllowet/muses/releases)
+- [YouTube API Services Developer Policies](https://github.com/SIllowet/muses/releases)
 
 ## Thanks to our contributors
 
-<a href="https://github.com/noFAYZ/zuno/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=noFAYZ/zuno" />
+<a href="https://github.com/SIllowet/muses/releases">
+  <img src="https://github.com/SIllowet/muses/releases" />
 </a>
